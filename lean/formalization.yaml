@@ -1,0 +1,173 @@
+version: v0.4
+project:
+  name: >-
+    Superfluid and normal phases of the dilute two-dimensional Bose gas and of the planar
+    XY model on the Nishimori line
+  description: >-
+    Four compared theorems. (1) and (2) concern N bosons on the square torus of side L, in the
+    canonical ensemble at temperature T > 0, with a pair interaction v that is measurable,
+    nonnegative, radial, of finite range and nonzero on a set of positive area. The value +∞ is
+    allowed, so hard disks are included. The kernel of exp(-H/T), with a twist of the boundary
+    condition, is defined concretely by a Dyson series for min(v, m), the limit m → ∞ and a sum over
+    lifts, and the trace over symmetric states by a sum over permutations. With ℓ = log(1/ρ),
+    (1) Theorem 1.1 says that there are ρ₀, C_*, c > 0 depending on v only such that for every
+    density 0 < ρ < ρ₀ the following holds in all large samples of density close to ρ. (a) If
+    0 < T ≤ ρ/(ℓ log ℓ), the superfluid fraction is at least c T/ρ, and the one-particle density
+    matrix between points at distance r lies between c'(1 + r)^(-1/2) and C(1 + r)^(-ν) for some
+    ν > 0. (b) If T ≥ 4πρ/(log ℓ - log log ℓ - C_*), the superfluid fraction is at most C exp(-κL) and
+    the density matrix at most C exp(-κr). The constants c', C, ν, κ > 0, and how large and
+    how close to ρ the samples must be, may depend on v, ρ and T.
+    (2) For small ρ the endpoints T_- and T_+ of the two phases satisfy
+    0 < ρ/(ℓ log ℓ) ≤ T_- ≤ T_+ ≤ 4πρ/(log ℓ - log log ℓ - C_*), and T_+ log ℓ/(4πρ) has limsup at most 1
+    as ρ → 0. (3) Theorem 2.1 gives tests on large discrete tori,
+    when each set S of edges is erased with probability at most p^|S| with small p, and the errors on
+    the edges are independent given the erasures, symmetric, with densities on [-1/2, 1/2], and small
+    on the edges that are not erased. The law of each error depends only on its edge and on whether
+    this edge is erased. One recovers a twist. Without twist, others recover phase differences from
+    noisy phase differences on the edges. (4) Corollary 10.1 gives, for the
+    disorder-averaged planar XY model on the Nishimori line, power-law bounds and a positive twist
+    response at large β, exponential bounds at small β > 0, monotonicity in β ≥ 0, and the
+    infinite-volume limit.
+    None of these theorems assumes a result from the literature.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math-ph, cond-mat.quant-gas, cond-mat.stat-mech, math.PR]
+  msc2020: [82B10, 82B26, 82D50, 82B44]
+sources:
+- title: >-
+    Berezinskii-Kosterlitz-Thouless Superfluid Transition Proven for Dilute 2D Continuum Bose
+    Gases
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25435166
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25435166
+  relationship: formalizes
+  note: >-
+    Preprint, December 2026. The compared theorems are Theorem 1.1, the bounds for the endpoints
+    that follow it, Theorem 2.1 and Corollary 10.1. These are all theorems and corollaries of the
+    paper.
+- title: Ordering, metastability and phase transitions in two-dimensional systems
+  authors: [J. M. Kosterlitz, D. J. Thouless]
+  id: 10.1088/0022-3719/6/7/010
+  type: paper
+  location: https://doi.org/10.1088/0022-3719/6/7/010
+  relationship: background
+  note: >-
+    J. Phys. C 6 (1973), 1181-1203. Physical background of the transition. No result is used.
+- title: Continuous symmetry breaking along the Nishimori line
+  authors: [Christophe Garban, Thomas Spencer]
+  id: arXiv:2109.01617
+  type: paper
+  location: https://arxiv.org/abs/2109.01617
+  relationship: background
+  note: Related work on the Nishimori line. No result is assumed.
+- title: On the decay of correlations in SO(n)-symmetric ferromagnets
+  authors: [Oliver A. McBryan, Thomas Spencer]
+  id: 10.1007/BF01609854
+  type: paper
+  location: https://doi.org/10.1007/BF01609854
+  relationship: background
+  note: >-
+    Commun. Math. Phys. 53 (1977), 299-302. Source of the complex shift behind the upper power
+    bound of Corollary 10.1. The library proves what it uses.
+- title: Rigorous upper bound on the critical temperature of dilute Bose gases
+  authors: [Robert Seiringer, Daniel Ueltschi]
+  id: arXiv:0904.0050
+  type: paper
+  location: https://arxiv.org/abs/0904.0050
+  relationship: background
+  note: >-
+    Earlier upper bound for the critical temperature of dilute gases. No result is assumed.
+- title: A density-uniform condensate bound for dilute Bose gases
+  authors: [OpenAI]
+  type: paper
+  location: >-
+    https://github.com/openai/math/tree/main/preprints/A-density-uniform-condensate-bound-for-dilute-Bose-gases-September-27-2026
+  relationship: background
+  note: >-
+    Preprint, September 27, 2026. The paper adapts its localization argument in Section 7. The
+    library proves its own versions of these estimates and assumes none.
+related_formalizations:
+- id: >-
+    https://github.com/david44hello/paper_2d-bose-gas-bkt-superfluid-transition/tree/v2
+  relationship: builds-on
+  note: >-
+    The Lean files published with version 2 of the paper prove conditional statements with
+    abstract interfaces. The present library replaces them. It defines the gas concretely and
+    assumes no result of the paper or of the literature.
+status:
+  completeness: complete
+  scope: >-
+    The compared theorems are all theorems and corollaries of the paper, with the endpoint bounds
+    stated after Theorem 1.1. The lemmas and propositions of the paper are steps of the proof. The
+    library proves its own versions of them, which are not compared here. The interval between T_-
+    and T_+ is left open, as in the paper.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: []
+    tool_setup: Written with the help of AI.
+fidelity:
+  divergences: >-
+    That the formulas for the kernel give the kernel of the operator exp(-t H) is standard background. Lean
+    takes them as the definition and does not construct the operator. The paper takes sequences with N/L² → ρ and L → ∞. Lean states the estimates for all samples with
+    L ≥ L₀ and |N/L² - ρ| ≤ δ, which covers every such sequence. Measurable means Borel measurable. A
+    Lebesgue measurable interaction agrees with a Borel one outside a set of area zero, and this
+    gives the same gas. Theorem 1.1 in Lean also says that the partition function without twist is positive
+    and the density matrix real. In Theorem 2.1 an edge belongs to a ball if its starting point does, which
+    changes one constant only. In Corollary 10.1 the infinite-volume limit runs along all finite
+    parts of the lattice. The Lean proofs differ from the printed ones in several places. They use a
+    finite time grid instead of Brownian motion, the removal of particles instead of strong
+    subadditivity of the entropy, and a gas with a waiting state for the upper power bound.
+    WHAT_TO_READ.md has the details.
+review:
+  status: agent-reviewed
+  reviewers: []
+  notes: >-
+    The statements were compared with the paper, and the proofs were checked with Lean's kernel
+    and lake comparator.
+alignment:
+  namespace: BoseGas2D
+  statements:
+  - source: >-
+      Theorem 1.1, parts (a) and (b). For a measurable radial interaction v ≥ 0 of finite range that is
+      nonzero on a set of positive area, and every density 0 < ρ < ρ₀(v), in all samples with L ≥ L₀ and
+      |N/L² - ρ| ≤ δ, where L₀ and δ may depend on v, ρ and T. (a) If 0 < T ≤ ρ/(ℓ log ℓ), the superfluid fraction is at least c T/ρ and the
+      one-particle density matrix lies between two inverse powers of the distance. (b) If
+      T ≥ 4πρ/(log ℓ - log log ℓ - C_*), the superfluid fraction decays exponentially in L and the density
+      matrix exponentially in the distance.
+    lean: BoseGas2D.Gas.two_phases
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      The bounds for the endpoints stated after Theorem 1.1, for the same interactions and every density
+      0 < ρ < ρ₀(v): 0 < ρ/(ℓ log ℓ) ≤ T_- ≤ T_+ ≤ 4πρ/(log ℓ - log log ℓ - C_*). Also the limsup of
+      T_+ log ℓ/(4πρ) as ρ → 0 is at most 1.
+    lean: BoseGas2D.Gas.endpoint_bounds
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 2.1. For every α > 0, on all tori of size n ≥ n₀, with p ≤ p₀ and 0 ≤ σ ≤ σ₀, for every law
+      of masks that erases each set S of edges with probability at most p^|S|, and symmetric errors,
+      independent given the mask, with densities on [-1/2, 1/2] and second moment at most σ² on edges that are not erased. The
+      law of each error depends only on its edge and on whether this edge is erased. A
+      gradient-invariant test recovers the twist with a real factor at least 1/2. Without twist, for
+      each pair of vertices at distance D a local test recovers the phase difference with a real factor at least
+      c(1 + D)^(-α).
+    lean: BoseGas2D.Planar.planar_synchronization
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Corollary 10.1, for β ≥ 0. The disorder-averaged correlation is nonnegative and nondecreasing in β on
+      every torus and in the limit along finite parts of the square lattice, which exists. For every ε > 0
+      and β ≥ β₀(ε) it lies between two inverse powers of the distance, the lower one with exponent ε. The
+      curvature is nonnegative and nondecreasing in β, and for large β it is bounded below by a positive
+      constant. For small β > 0 both decay exponentially. The bounds on tori hold for all large n.
+    lean: BoseGas2D.Planar.nishimori_line
+    module: RegistryChallenge
+    status: proved

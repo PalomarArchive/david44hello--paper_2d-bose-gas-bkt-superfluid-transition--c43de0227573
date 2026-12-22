@@ -1,0 +1,17 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "BoseGas2D.Gas.two_phases",
+    "BoseGas2D.Gas.endpoint_bounds",
+    "BoseGas2D.Planar.planar_synchronization",
+    "BoseGas2D.Planar.nishimori_line"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
